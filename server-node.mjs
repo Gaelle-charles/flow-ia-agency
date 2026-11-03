@@ -22,6 +22,7 @@ const contentTypes = {
   ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
+  ".pdf": "application/pdf",
 };
 
 function requestHeaders(incomingHeaders) {
@@ -74,6 +75,14 @@ async function servePublicAsset(request, response) {
       "content-length": String(metadata.size),
       "content-type": contentTypes[extname(filePath).toLowerCase()] || "application/octet-stream",
     };
+
+    if (
+      pathname === "/publications/caraaios-perspectives-01-du-temps-gagne-a-la-valeur-creee.pdf"
+    ) {
+      headers.link =
+        '<https://caraaios.com/journal/ia-du-temps-gagne-a-la-valeur-creee>; rel="canonical"';
+      headers["x-content-type-options"] = "nosniff";
+    }
 
     response.writeHead(200, headers);
     response.end(body);

@@ -218,7 +218,12 @@ test("le collectif remplace le dirigeant dans la présentation commerciale", asy
   assert.equal("founder" in brand, false);
   for (const { file, content } of chunks) {
     if (path.basename(file) === "legal.config.json") continue;
-    assert.doesNotMatch(content, /Dorian|Labry|est dirigé par|brand\.founder/u);
+    // A signed editorial may credit its author; commercial copy keeps the collective model.
+    const commercialContent =
+      path.relative(projectRoot, file).replaceAll(path.sep, "/") === "src/content/perspectives.ts"
+        ? content.replace('author: "Dorian Labry",', "")
+        : content;
+    assert.doesNotMatch(commercialContent, /Dorian|Labry|est dirigé par|brand\.founder/u);
   }
   const credentials = await readFile(path.join(projectRoot, "src/content/credentials.ts"), "utf8");
   assert.match(credentials, /Atteste des compétences évaluées/u);

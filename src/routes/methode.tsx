@@ -1,7 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { HeroCover, PageShell } from "@/components/site/PageShell";
 import { useLocalizedContent } from "@/content/localized-content";
+import { perspective, perspectivePromoCopy } from "@/content/perspectives";
+import { useI18n } from "@/lib/i18n-context";
 import { getInitialLocale } from "@/lib/locale";
 import { pageHead } from "@/lib/seo";
 
@@ -13,6 +15,7 @@ export const Route = createFileRoute("/methode")({
 
 function MethodPage() {
   const { methodPage } = useLocalizedContent();
+  const { locale } = useI18n();
 
   return (
     <PageShell>
@@ -24,6 +27,13 @@ function MethodPage() {
         <p className="mt-4 max-w-[52ch] text-[0.875rem] leading-6 text-foreground/70">
           {methodPage.aside}
         </p>
+        <Link
+          to={perspective.path}
+          className="mt-5 inline-flex min-h-11 max-w-[52ch] items-center gap-2 text-[0.8125rem] font-semibold text-accent underline underline-offset-4"
+        >
+          {perspectivePromoCopy[locale].methodLink}
+          <span aria-hidden="true">→</span>
+        </Link>
       </HeroCover>
 
       <section className="band grid gap-10 pt-6 lg:grid-cols-[1.15fr_1fr] lg:gap-12">

@@ -1,4 +1,5 @@
 import brand from "@/content/brand.config.json";
+import { perspective } from "@/content/perspectives";
 import type { Locale } from "@/lib/locale";
 
 const seoCopy = {
@@ -66,12 +67,22 @@ const seoCopy = {
     fr: {
       title: "Journal des systèmes opérationnels et de l’IA",
       description:
-        "Retours de terrain sur les systèmes opérationnels, l’automatisation et l’IA : décisions, limites, mesures et apprentissages.",
+        "Tribunes et retours de terrain sur l’IA et la performance opérationnelle. Perspectives, processus, mesure de la valeur et apprentissages.",
     },
     en: {
       title: "Operational systems and AI journal",
       description:
-        "Field notes on operational systems, automation and AI: decisions, limitations, measurements and lessons learned.",
+        "Perspectives and field notes on AI and operational performance: processes, value measurement, decisions and lessons learned.",
+    },
+  },
+  [perspective.path]: {
+    fr: {
+      title: "IA et performance opérationnelle : du temps gagné à la valeur créée",
+      description: perspective.description,
+    },
+    en: {
+      title: "IA et performance opérationnelle : du temps gagné à la valeur créée",
+      description: perspective.description,
     },
   },
   "/contact": {

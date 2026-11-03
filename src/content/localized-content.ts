@@ -307,11 +307,11 @@ const content = {
       ],
     },
     journalPage: {
-      introEyebrow: "Journal d’ingénierie",
+      introEyebrow: "Le Journal",
       introAlt: "Une personne concentrée travaille sur son ordinateur portable.",
-      introTitle: "Observer le système avant de lui donner plus d’autonomie.",
+      introTitle: "Perspectives et retours de terrain.",
       introBody:
-        "Des retours de terrain sur les ruptures, les actions réellement exécutées et les corrections nécessaires avant de passer à l’échelle.",
+        "Nos tribunes sur la valeur opérationnelle de l’IA, et ce que nos pilotes nous apprennent sur le travail réel.",
       lesson: "Ce que le pilote a montré",
       limitation: "Limite",
     },
@@ -1032,11 +1032,11 @@ const content = {
       ],
     },
     journalPage: {
-      introEyebrow: "Engineering journal",
+      introEyebrow: "The Journal",
       introAlt: "A focused person working on a laptop.",
-      introTitle: "Observe the system before granting it more autonomy.",
+      introTitle: "Perspectives and field notes.",
       introBody:
-        "Field notes on breakdowns, the actions actually executed and the corrections required before scaling.",
+        "Our perspectives on operational value from AI, and what our pilots teach us about the work itself.",
       lesson: "What the pilot showed",
       limitation: "Limitation",
     },

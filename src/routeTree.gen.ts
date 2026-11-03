@@ -19,6 +19,7 @@ import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as MethodeRouteImport } from './routes/methode'
 import { Route as RealisationsRouteImport } from './routes/realisations'
 import { Route as WorkRouteImport } from './routes/work'
+import { Route as JournalIaDuTempsGagneALaValeurCreeeRouteImport } from './routes/journal_.ia-du-temps-gagne-a-la-valeur-creee'
 import { Route as ServicesAgenticRouteImport } from './routes/services.agentic'
 import { Route as ServicesAutomatisationRouteImport } from './routes/services.automatisation'
 import { Route as ServicesCrmRouteImport } from './routes/services.crm'
@@ -73,6 +74,12 @@ const WorkRoute = WorkRouteImport.update({
   path: '/work',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JournalIaDuTempsGagneALaValeurCreeeRoute =
+  JournalIaDuTempsGagneALaValeurCreeeRouteImport.update({
+    id: '/journal_/ia-du-temps-gagne-a-la-valeur-creee',
+    path: '/journal/ia-du-temps-gagne-a-la-valeur-creee',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesAgenticRoute = ServicesAgenticRouteImport.update({
   id: '/services/agentic',
   path: '/services/agentic',
@@ -100,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/methode': typeof MethodeRoute
   '/realisations': typeof RealisationsRoute
   '/work': typeof WorkRoute
+  '/journal/ia-du-temps-gagne-a-la-valeur-creee': typeof JournalIaDuTempsGagneALaValeurCreeeRoute
   '/services/agentic': typeof ServicesAgenticRoute
   '/services/automatisation': typeof ServicesAutomatisationRoute
   '/services/crm': typeof ServicesCrmRoute
@@ -115,6 +123,7 @@ export interface FileRoutesByTo {
   '/methode': typeof MethodeRoute
   '/realisations': typeof RealisationsRoute
   '/work': typeof WorkRoute
+  '/journal/ia-du-temps-gagne-a-la-valeur-creee': typeof JournalIaDuTempsGagneALaValeurCreeeRoute
   '/services/agentic': typeof ServicesAgenticRoute
   '/services/automatisation': typeof ServicesAutomatisationRoute
   '/services/crm': typeof ServicesCrmRoute
@@ -131,6 +140,7 @@ export interface FileRoutesById {
   '/methode': typeof MethodeRoute
   '/realisations': typeof RealisationsRoute
   '/work': typeof WorkRoute
+  '/journal_/ia-du-temps-gagne-a-la-valeur-creee': typeof JournalIaDuTempsGagneALaValeurCreeeRoute
   '/services/agentic': typeof ServicesAgenticRoute
   '/services/automatisation': typeof ServicesAutomatisationRoute
   '/services/crm': typeof ServicesCrmRoute
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/methode'
     | '/realisations'
     | '/work'
+    | '/journal/ia-du-temps-gagne-a-la-valeur-creee'
     | '/services/agentic'
     | '/services/automatisation'
     | '/services/crm'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/methode'
     | '/realisations'
     | '/work'
+    | '/journal/ia-du-temps-gagne-a-la-valeur-creee'
     | '/services/agentic'
     | '/services/automatisation'
     | '/services/crm'
@@ -178,6 +190,7 @@ export interface FileRouteTypes {
     | '/methode'
     | '/realisations'
     | '/work'
+    | '/journal_/ia-du-temps-gagne-a-la-valeur-creee'
     | '/services/agentic'
     | '/services/automatisation'
     | '/services/crm'
@@ -194,6 +207,7 @@ export interface RootRouteChildren {
   MethodeRoute: typeof MethodeRoute
   RealisationsRoute: typeof RealisationsRoute
   WorkRoute: typeof WorkRoute
+  JournalIaDuTempsGagneALaValeurCreeeRoute: typeof JournalIaDuTempsGagneALaValeurCreeeRoute
   ServicesAgenticRoute: typeof ServicesAgenticRoute
   ServicesAutomatisationRoute: typeof ServicesAutomatisationRoute
   ServicesCrmRoute: typeof ServicesCrmRoute
@@ -271,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journal_/ia-du-temps-gagne-a-la-valeur-creee': {
+      id: '/journal_/ia-du-temps-gagne-a-la-valeur-creee'
+      path: '/journal/ia-du-temps-gagne-a-la-valeur-creee'
+      fullPath: '/journal/ia-du-temps-gagne-a-la-valeur-creee'
+      preLoaderRoute: typeof JournalIaDuTempsGagneALaValeurCreeeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/agentic': {
       id: '/services/agentic'
       path: '/services/agentic'
@@ -306,6 +327,8 @@ const rootRouteChildren: RootRouteChildren = {
   MethodeRoute: MethodeRoute,
   RealisationsRoute: RealisationsRoute,
   WorkRoute: WorkRoute,
+  JournalIaDuTempsGagneALaValeurCreeeRoute:
+    JournalIaDuTempsGagneALaValeurCreeeRoute,
   ServicesAgenticRoute: ServicesAgenticRoute,
   ServicesAutomatisationRoute: ServicesAutomatisationRoute,
   ServicesCrmRoute: ServicesCrmRoute,

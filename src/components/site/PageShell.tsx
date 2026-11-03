@@ -5,20 +5,28 @@ import { LegalFooter, SiteHeader } from "@/components/SiteChrome";
 import brand from "@/content/brand.config.json";
 import { useLocalizedContent } from "@/content/localized-content";
 import { useI18n } from "@/lib/i18n-context";
+import type { Locale } from "@/lib/locale";
 import { isSeoPath, pageSeo } from "@/lib/seo";
 import { createSiteGraph, serializeJsonLd } from "@/lib/structured-data";
 import { useScrollReveal } from "@/lib/use-scroll-reveal";
 
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({
+  children,
+  contentLocale,
+}: {
+  children: ReactNode;
+  contentLocale?: Locale;
+}) {
   useScrollReveal();
   const { pathname } = useLocation();
   const { locale } = useI18n();
   const { navigation } = useLocalizedContent();
-  const copy = isSeoPath(pathname) ? pageSeo(pathname, locale) : null;
+  const pageLocale = contentLocale ?? locale;
+  const copy = isSeoPath(pathname) ? pageSeo(pathname, pageLocale) : null;
   const graph = copy
     ? createSiteGraph(
         brand,
-        locale,
+        pageLocale,
         {
           path: pathname,
           title: `${copy.title} | ${brand.name}`,

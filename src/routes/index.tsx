@@ -10,6 +10,7 @@ import {
   HumanAndStats,
 } from "@/components/site/HomeSections";
 import { PageShell } from "@/components/site/PageShell";
+import { PerspectiveFeature } from "@/components/site/PerspectiveFeature";
 import { getInitialLocale } from "@/lib/locale";
 import { pageHead } from "@/lib/seo";
 
@@ -23,6 +24,9 @@ function HomePage() {
   return (
     <PageShell>
       <HomeHero />
+      <section className="band pt-6 sm:pt-8" aria-label="Perspectives">
+        <PerspectiveFeature />
+      </section>
       <ExpertisePanel />
       <FeaturedWork />
       <HumanAndStats />
