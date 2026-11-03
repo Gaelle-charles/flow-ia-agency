@@ -104,8 +104,16 @@ const seoCopy = {
 
 export type SeoPath = keyof typeof seoCopy;
 
+export function isSeoPath(path: string): path is SeoPath {
+  return Object.prototype.hasOwnProperty.call(seoCopy, path);
+}
+
+export function pageSeo(path: SeoPath, locale: Locale) {
+  return seoCopy[path][locale];
+}
+
 export function pageHead(path: SeoPath, locale: Locale, index = true) {
-  const { title, description } = seoCopy[path][locale];
+  const { title, description } = pageSeo(path, locale);
   const canonical = `${brand.siteUrl}${path === "/" ? "/" : path}`;
   const fullTitle = `${title} | ${brand.name}`;
 
