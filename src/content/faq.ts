@@ -12,7 +12,7 @@ export const faqItems = [
   {
     question: "Par où commencer ?",
     answer:
-      "Cela dépend de votre priorité : fiabiliser les données, déployer un système IA ou accompagner les équipes dans son usage. Nos trois expertises peuvent être mobilisées seules ou ensemble.",
+      "Votre priorité peut être de fiabiliser les données, de déployer un système IA ou d’accompagner les équipes dans son usage. Nos trois expertises peuvent être mobilisées seules ou ensemble.",
   },
   {
     question: "Le système peut-il agir seul ?",

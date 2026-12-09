@@ -471,7 +471,7 @@ const content = {
           {
             question: "Where should we start?",
             answer:
-              "It depends on your priority: making data reliable, deploying an AI system or helping teams adopt it. The three areas can be used independently or together.",
+              "Your priority might be making data reliable, deploying an AI system or helping teams adopt it. The three areas can be used independently or together.",
           },
           {
             question: "Can the system act on its own?",
