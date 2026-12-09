@@ -58,6 +58,7 @@ export function PageShell({
 type HeroCoverProps = {
   /** One entry per rendered line. */
   title: readonly string[];
+  titleClassName?: string;
   body: string;
   image?: { src: string; alt: string };
   /** Anything below the body: buttons, an extra line… */
@@ -70,7 +71,7 @@ type HeroCoverProps = {
  * shorter than the computed screen height (embedded previews, toolbars). Without a photo the block keeps the same
  * size and alignment on the plain dark ground.
  */
-export function HeroCover({ title, body, image, children }: HeroCoverProps) {
+export function HeroCover({ title, titleClassName = "", body, image, children }: HeroCoverProps) {
   // Every hero title ends on the lime square, which replaces a closing period.
   const lines = title.map((line, index) =>
     index === title.length - 1 ? line.replace(/\.$/u, "") : line,
@@ -96,7 +97,7 @@ export function HeroCover({ title, body, image, children }: HeroCoverProps) {
           </>
         )}
 
-        <h1 className="display-1 relative z-10 max-w-[16ch] text-foreground">
+        <h1 className={`display-1 relative z-10 max-w-[16ch] text-foreground ${titleClassName}`}>
           {lines.map((line, index) => (
             <span key={line} className={`block ${index === lines.length - 1 ? "display-dot" : ""}`}>
               {line}

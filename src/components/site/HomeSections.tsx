@@ -15,6 +15,7 @@ export function HomeHero() {
   return (
     <HeroCover
       title={[hero.title]}
+      titleClassName="max-[360px]:text-[2rem]"
       body={hero.intro}
       image={{ src: "/images/editorial/towers.webp", alt: hero.mediaAlt }}
     >
@@ -34,7 +35,7 @@ export function HomeHero() {
       <Link
         to="/a-propos"
         aria-label={about.recognitions.homeLinkLabel}
-        className="absolute right-5 top-5 z-10 flex items-center gap-2 transition-transform hover:-translate-y-1 sm:right-8 sm:top-8 sm:gap-3"
+        className="right-5 top-5 z-10 order-first mb-6 flex items-center gap-2 self-end transition-transform hover:-translate-y-1 sm:right-8 sm:top-8 sm:gap-3 lg:absolute [@media(min-width:380px)_and_(min-height:760px)]:absolute"
       >
         <img
           src={partner.image}

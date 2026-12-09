@@ -163,7 +163,7 @@ const content = {
     cases: useCasesFr,
     methodPage: {
       eyebrow: "Approche",
-      title: ["Du diagnostic", "à l’industrialisation."],
+      title: ["Du diagnostic", "à la production."],
       body: "Nous partons de vos objectifs et du travail des équipes, éprouvons la solution dans votre environnement et accompagnons sa mise en production.",
       methodEyebrow: "Notre méthode",
       methodTitle: "Diagnostic → Pilote → Industrialisation",
@@ -732,7 +732,7 @@ const content = {
     ],
     methodPage: {
       eyebrow: "Approach",
-      title: ["From diagnosis", "to industrialization."],
+      title: ["From diagnosis", "to production."],
       body: "We start with your goals and how your teams work, test the solution in your environment and support its rollout to production.",
       methodEyebrow: "Our method",
       methodTitle: "Diagnostic → Pilot → Industrialization",
