@@ -48,7 +48,9 @@ function WorkPage() {
                 <h3 className="mt-6 font-display text-base font-bold leading-snug tracking-[-0.02em] text-foreground">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-[0.8125rem] leading-6 text-muted-foreground">{item.body}</p>
+                <p className="mt-3 text-[0.8125rem] leading-6 text-muted-foreground">
+                  {"workBody" in item ? item.workBody : item.body}
+                </p>
                 <p className="field-label mt-6 border-t border-border pt-4">
                   {workPage.outputsLabel}
                 </p>

@@ -146,6 +146,7 @@ const content = {
       capability: layer.capability,
       title: layer.statement,
       body: layer.body,
+      ...("workBody" in layer ? { workBody: layer.workBody } : {}),
       outputs: layer.outputs,
     })),
     examples: operationExamplesFr.map((example) => ({
@@ -161,7 +162,7 @@ const content = {
       problem: problemFr,
       layersTitle: "Trois couches d’un même système.",
       layersIntro:
-        "Le CRM apporte la mémoire et le contexte. L’automatisation exécute les passages déterministes. La couche agentique intervient sur les étapes qui demandent interprétation ou raisonnement.",
+        "Des données fiables et structurées fournissent le contexte métier. L’automatisation exécute les passages déterministes. La couche agentique intervient sur les étapes qui demandent interprétation ou raisonnement.",
       outputsLabel: "Ce que nous livrons",
     },
     casesPage: {
@@ -525,9 +526,9 @@ const content = {
               "Usually not. We start by structuring context and connecting the systems already in use. Replacement is proposed only when a tool genuinely prevents the operation from moving forward.",
           },
           {
-            question: "How do CRM, automation and agentic systems work together?",
+            question: "How do data foundations, automation and agentic systems work together?",
             answer:
-              "CRM provides memory and context. Automation executes deterministic handoffs. The agentic layer handles steps that require interpretation or reasoning. They are three layers of one system, not three separate offers.",
+              "Reliable, structured data gives the operation context. Automation executes deterministic handoffs. The agentic layer handles steps that require interpretation or reasoning. Together, they form three layers of one system.",
           },
           {
             question: "Can the system act on its own?",
@@ -600,14 +601,18 @@ const content = {
         icon: layerIcons[0],
         index: "01",
         stage: "Context",
-        capability: "CRM",
-        title: "CRM gives the operation context.",
-        body: "We structure people, data, history, statuses, responsibilities and rules so the system can understand the situation.",
+        capability: operatingLayersFr[0].capability,
+        title: operatingLayersFr[0].statement,
+        body: "We structure your data and improve its quality for analytics, business operations and AI systems.",
+        workBody:
+          "From raw data to a strategic asset. We define your data strategy around your business needs and structure your data for analytics and AI. Our practice in financial and quantitative engineering informs our consistency checks.",
         outputs: [
-          "Information architecture",
-          "Customer and business data",
-          "History and statuses",
-          "Source of truth",
+          "Maturity assessment and data roadmap",
+          "Validation and quality checks",
+          "Architecture and integration (CRM, ERP, APIs)",
+          "Business data models and reference data",
+          "Governance and pipeline monitoring",
+          "BI, Reporting Operations and forecasting",
         ],
       },
       {
@@ -725,7 +730,7 @@ const content = {
       },
       layersTitle: "Three layers of one system.",
       layersIntro:
-        "CRM provides memory and context. Automation executes deterministic handoffs. The agentic layer handles the steps that require interpretation or reasoning.",
+        "Reliable, structured data gives the operation context. Automation executes deterministic handoffs. The agentic layer handles the steps that require interpretation or reasoning.",
       outputsLabel: "What we deliver",
     },
     casesPage: {

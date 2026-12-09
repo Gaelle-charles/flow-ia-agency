@@ -5,26 +5,26 @@ import type { Locale } from "@/lib/locale";
 const seoCopy = {
   "/": {
     fr: {
-      title: "Systèmes IA, CRM et automatisation",
+      title: "Systèmes IA, données et automatisation",
       description:
-        "Caraaios conçoit des systèmes opérationnels qui relient CRM, workflows et agents IA. Diagnostic, intégration, automatisation et contrôle humain.",
+        "Caraaios conçoit des systèmes opérationnels qui relient données, workflows et agents IA. Diagnostic, intégration, automatisation et contrôle humain.",
     },
     en: {
-      title: "AI operations, CRM and automation",
+      title: "AI operations, data and automation",
       description:
-        "Caraaios designs operational systems that connect CRM, workflows and AI agents, from diagnosis and integration to automation and human oversight.",
+        "Caraaios designs operational systems that connect data, workflows and AI agents, from diagnosis and integration to automation and human oversight.",
     },
   },
   "/work": {
     fr: {
-      title: "Expertise CRM, automatisation et agents IA",
+      title: "Expertise data, automatisation et agents IA",
       description:
-        "Découvrez l’expertise Caraaios en CRM, automatisation et systèmes agentiques : données, workflows, intégrations et supervision humaine.",
+        "Découvrez les expertises Caraaios en stratégie et fondations data, automatisation et systèmes agentiques, avec des intégrations et une supervision humaine.",
     },
     en: {
-      title: "CRM, automation and AI agent expertise",
+      title: "Data, automation and AI agent expertise",
       description:
-        "Explore Caraaios expertise in CRM, automation and agentic systems: data, workflows, integrations and human oversight.",
+        "Explore Caraaios expertise in data strategy and foundations, automation and agentic systems, with integrations and human oversight.",
     },
   },
   "/realisations": {

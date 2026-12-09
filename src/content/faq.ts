@@ -10,9 +10,9 @@ export const faqItems = [
       "Généralement, non. Nous commençons par structurer le contexte et relier les systèmes déjà utilisés. Un remplacement n’est proposé que lorsqu’un outil empêche réellement l’opération d’avancer.",
   },
   {
-    question: "Comment articulez-vous CRM, automatisation et systèmes agentiques ?",
+    question: "Comment articulez-vous fondations data, automatisation et systèmes agentiques ?",
     answer:
-      "Le CRM apporte la mémoire et le contexte. L’automatisation exécute les passages déterministes. La couche agentique intervient ensuite sur les étapes qui demandent interprétation ou raisonnement. Ce sont trois couches d’un même système, pas trois offres séparées.",
+      "Des données fiables et structurées fournissent le contexte métier. L’automatisation exécute les passages déterministes. La couche agentique intervient ensuite sur les étapes qui demandent interprétation ou raisonnement. Ces trois couches forment un même système.",
   },
   {
     question: "Le système peut-il agir seul ?",

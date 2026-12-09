@@ -47,18 +47,24 @@ export const expertise = {
   body: "Un même système relie la mémoire de l’opération, l’exécution du travail et les étapes qui demandent de l’interprétation.",
 } as const;
 
+const dataFoundationsTitle = "Data Strategy & Foundations";
+
 export const operatingLayers = [
   {
     index: "01",
     stage: "Context",
-    capability: "CRM",
-    statement: "CRM donne du contexte à l’opération.",
-    body: "Nous structurons les personnes, les données, l’historique, les statuts, les responsabilités et les règles qui permettent au système de comprendre la situation.",
+    capability: dataFoundationsTitle,
+    statement: dataFoundationsTitle,
+    body: "Nous fiabilisons et structurons vos données pour l’analyse, les opérations et les systèmes d’IA.",
+    workBody:
+      "De la matière première à l’actif stratégique. Nous définissons votre stratégie data à partir de vos usages et structurons vos données pour l’analyse et l’IA. Notre pratique de l’ingénierie financière et quantitative guide les contrôles de cohérence.",
     outputs: [
-      "Architecture de l’information",
-      "Données clients et métier",
-      "Historique et statuts",
-      "Source de vérité",
+      "Audit de maturité et feuille de route",
+      "Validation et contrôles qualité",
+      "Architecture et intégration (CRM, ERP, API)",
+      "Modèles métier et référentiels",
+      "Gouvernance et suivi des flux",
+      "BI, Reporting Operations et prévisions",
     ],
   },
   {
