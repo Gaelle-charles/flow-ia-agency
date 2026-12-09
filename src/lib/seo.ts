@@ -5,62 +5,62 @@ import type { Locale } from "@/lib/locale";
 const seoCopy = {
   "/": {
     fr: {
-      title: "Systèmes IA, CRM et automatisation",
+      title: "Cabinet de conseil et d’ingénierie Data & IA",
       description:
-        "Caraaios conçoit des systèmes opérationnels qui relient CRM, workflows et agents IA. Diagnostic, intégration, automatisation et contrôle humain.",
+        "Caraaios accompagne votre transformation Data et IA, de la structuration de vos données au déploiement de systèmes intelligents et à leur adoption par vos équipes.",
     },
     en: {
-      title: "AI operations, CRM and automation",
+      title: "Data & AI consulting and engineering firm",
       description:
-        "Caraaios designs operational systems that connect CRM, workflows and AI agents, from diagnosis and integration to automation and human oversight.",
+        "Caraaios supports your data and AI transformation, from building reliable data foundations to deploying intelligent systems and helping teams adopt them.",
     },
   },
   "/work": {
     fr: {
-      title: "Expertise CRM, automatisation et agents IA",
+      title: "Expertises Data, IA agentique et adoption",
       description:
-        "Découvrez l’expertise Caraaios en CRM, automatisation et systèmes agentiques : données, workflows, intégrations et supervision humaine.",
+        "Explorez nos expertises en stratégie et fondations data, ingénierie des systèmes agentiques, évaluation de l’IA et adoption par les équipes.",
     },
     en: {
-      title: "CRM, automation and AI agent expertise",
+      title: "Data foundations, Agentic AI and AI adoption",
       description:
-        "Explore Caraaios expertise in CRM, automation and agentic systems: data, workflows, integrations and human oversight.",
+        "Explore our expertise in data strategy and foundations, agentic systems engineering, AI evaluation and helping teams adopt AI.",
     },
   },
   "/realisations": {
     fr: {
-      title: "Réalisations en automatisation et systèmes IA",
+      title: "Réalisations et cas d’usage Data & IA",
       description:
-        "Études de cas et exemples de systèmes opérationnels : contexte initial, workflows automatisés, intervention humaine et résultats observés.",
+        "Découvrez une réalisation de reporting et des cas d’usage en intégration de données, automatisation et IA, avec leurs contrôles et objectifs opérationnels.",
     },
     en: {
-      title: "Automation and AI systems work",
+      title: "Data & AI projects and use cases",
       description:
-        "Case studies and examples of operational systems: the initial context, automated workflows, human oversight and observed results.",
+        "Explore a deployed reporting project and use cases in data integration, automation and AI, with their controls and operational objectives.",
     },
   },
   "/methode": {
     fr: {
-      title: "Méthode de déploiement de systèmes IA",
+      title: "Méthode de transformation Data & IA",
       description:
-        "La méthode Caraaios : diagnostic de l’opération, première boucle dans vos outils, mesure des résultats et amélioration continue.",
+        "Diagnostic, pilote et industrialisation. Évaluez la valeur et les risques à chaque étape et impliquez vos équipes dès le cadrage.",
     },
     en: {
-      title: "Our method for deploying AI systems",
+      title: "Our approach to data & AI transformation",
       description:
-        "The Caraaios method: diagnose the operation, build a first working loop in your tools, measure results and improve continuously.",
+        "Diagnosis, pilot and production rollout. Assess value and risk at every stage and involve your teams from the outset.",
     },
   },
   "/a-propos": {
     fr: {
-      title: "À propos",
+      title: "À propos de notre cabinet Data & IA",
       description:
-        "Découvrez Caraaios, marque portée par OptiQuant IA : un interlocuteur identifié et un collectif d’exécution pour vos projets CRM, automatisation et IA.",
+        "Découvrez le cabinet Caraaios, son approche du conseil et de l’ingénierie Data et IA et sa manière de travailler avec les équipes métiers et techniques.",
     },
     en: {
-      title: "About",
+      title: "About our data & AI consulting firm",
       description:
-        "Meet Caraaios, a brand of OptiQuant IA: one accountable contact and an execution team for CRM, automation and AI projects.",
+        "Meet Caraaios and explore our approach to data and AI consulting and engineering, working with business and technical teams.",
     },
   },
   "/journal": {
@@ -87,14 +87,14 @@ const seoCopy = {
   },
   "/contact": {
     fr: {
-      title: "Contact",
+      title: "Contact pour vos projets Data & IA",
       description:
-        "Présentez à Caraaios une opération à améliorer. Nous examinerons vos outils, données, processus et objectifs pour cadrer une première étape.",
+        "Échangez avec Caraaios sur vos objectifs data et IA, les données dont vous disposez et les besoins de vos équipes.",
     },
     en: {
-      title: "Contact",
+      title: "Contact us about your data & AI project",
       description:
-        "Tell Caraaios about an operation to improve. We will review your tools, data, processes and goals to define a first step.",
+        "Talk to Caraaios about your data and AI objectives, the information you have and what your teams need.",
     },
   },
   "/mentions-legales": {

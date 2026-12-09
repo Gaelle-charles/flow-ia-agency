@@ -1,5 +1,6 @@
 import { useI18n } from "@/lib/i18n-context";
 
+import brand from "./brand.config.json";
 import { claudeCertification as certificationFr, openAiPartner } from "./credentials";
 import { faqItems as faqItemsFr } from "./faq";
 import { operationExamples as operationExamplesFr } from "./operation-examples";
@@ -9,15 +10,8 @@ import {
   crew as crewFr,
   deliverySteps as deliveryStepsFr,
   engagements as engagementsFr,
-  expertise as expertiseFr,
   featuredCase as featuredCaseFr,
-  finalCta as finalCtaFr,
   governancePrinciples as governancePrinciplesFr,
-  hero as heroSource,
-  operatingLayers as operatingLayersFr,
-  problem as problemFr,
-  thesis as thesisFr,
-  trustItems as trustItemsFr,
 } from "./site-content";
 import { illustrativeStatus, useCases as useCasesFr } from "./use-cases";
 
@@ -34,8 +28,6 @@ const deliveryImages = [
   "/images/editorial/operations-room-v2.webp",
 ] as const;
 
-const layerIcons = ["chart", "database", "zap"] as const;
-
 /**
  * Every string the site renders, in both languages. The French editorial
  * modules are the source of truth; the English block mirrors them.
@@ -51,12 +43,12 @@ const content = {
       mobileNavigation: "Navigation mobile",
       footerNavigation: "Navigation de pied de page",
       menu: "Menu",
-      contactCta: "Parler de votre opération",
+      contactCta: "Parlons de votre projet",
       journal: "Journal",
       contact: "Contact",
       legal: "Mentions légales",
       privacy: "Confidentialité",
-      brandCategory: "Systèmes opérationnels intelligents",
+      brandCategory: brand.category,
       legalLine: "est une marque de travail portée par",
       rightsReserved: "Tous droits réservés.",
       languageLabel: "Choisir la langue",
@@ -70,22 +62,18 @@ const content = {
       { label: "Journal", to: "/journal" },
     ],
     hero: {
-      eyebrow: heroSource.eyebrow,
-      title: "Accélérez vos opérations avec des systèmes conçus pour l’IA",
-      body: "Nous repensons et connectons vos workflows, votre CRM et vos outils métier pour créer le socle sur lequel l’automatisation et les agents IA peuvent agir de façon fiable.",
-      primaryCta: "Parler de votre opération",
-      secondaryCta: "Explorer un exemple",
-      keywords: trustItemsFr,
-      mediaTopLabel: ["Contexte", "Exécution", "Intelligence"],
-      mediaBottomLabel: ["Embed", "Build", "Run"],
+      title: "De la donnée à l’intelligence opérationnelle.",
+      intro:
+        "Nous accompagnons les entreprises dans leur transformation par la donnée et l’intelligence artificielle.",
+      body: "De la structuration de votre patrimoine informationnel au déploiement de systèmes intelligents et à leur adoption par vos équipes, nous associons conseil et ingénierie pour transformer vos capacités opérationnelles.",
+      primaryCta: "Parlons de votre projet",
+      secondaryCta: "Voir les réalisations",
       mediaAlt: "Des tours de bureaux vues en contre-plongée.",
-      mediaCta: "Explorer un exemple",
     },
     home: {
       expertise: {
-        eyebrow: expertiseFr.eyebrow,
-        title: expertiseFr.title,
-        body: expertiseFr.body,
+        title: "Trois expertises. Une même ambition de transformation.",
+        body: "Nous mobilisons chaque expertise selon vos besoins, votre maturité et les résultats attendus.",
       },
       work: {
         eyebrow: "Notre expertise, en pratique",
@@ -96,10 +84,8 @@ const content = {
         illustrative: "Exemples illustratifs",
       },
       human: {
-        label: thesisFr.principles,
-        eyebrow: thesisFr.eyebrow,
-        title: "Une IA ne vaut que par l’opération sur laquelle elle peut agir.",
-        body: thesisFr.body,
+        title: "L’IA se juge à l’usage.",
+        body: "Nous partons du travail des équipes, des données disponibles et du résultat à atteindre. Quand des règles métier suffisent, nous les privilégions. Si l’IA apporte un bénéfice, nous l’évaluons sur des situations réelles.",
         alt: "Une personne relit des documents à son bureau.",
         cta: "Voir l’approche",
       },
@@ -131,45 +117,20 @@ const content = {
         })),
       },
       cta: {
-        eyebrow: finalCtaFr.eyebrow,
-        title: ["Parlons d’une opération qui dépend", "encore trop de passages manuels."],
-        body: finalCtaFr.body,
-        action: finalCtaFr.cta,
-        microcopy: finalCtaFr.microcopy,
+        title: ["Quel objectif souhaitez-vous atteindre", "avec la donnée ou l’IA ?"],
+        body: "Présentez-nous votre contexte et le résultat attendu. Nous examinerons ensemble le bon périmètre et les conditions de réussite.",
+        action: "Décrire votre projet",
       },
     },
-    expertise: operatingLayersFr.map((layer, index) => ({
-      id: layer.stage.toLowerCase(),
-      icon: layerIcons[index] ?? "zap",
-      index: layer.index,
-      stage: layer.stage,
-      capability: layer.capability,
-      title: layer.statement,
-      body: layer.body,
-      outputs: layer.outputs,
-    })),
     examples: operationExamplesFr.map((example) => ({
       ...example,
       image: exampleImages[example.id],
     })),
-    workPage: {
-      eyebrow: expertiseFr.eyebrow,
-      title: "Nous concevons des systèmes opérationnels intelligents",
-      body: expertiseFr.body,
-      mediaLabel: ["Contexte", "Exécution", "Intelligence"],
-      mediaAlt: "Un espace de travail partagé, postes et documents prêts.",
-      problem: problemFr,
-      layersTitle: "Trois couches d’un même système.",
-      layersIntro:
-        "Le CRM apporte la mémoire et le contexte. L’automatisation exécute les passages déterministes. La couche agentique intervient sur les étapes qui demandent interprétation ou raisonnement.",
-      outputsLabel: "Ce que nous livrons",
-    },
     casesPage: {
       eyebrow: "Réalisations",
-      title: ["Voir les systèmes,", "pas seulement les technologies."],
-      body: "Chaque réalisation montre l’opération de départ, le système construit, le contrôle humain et le résultat observé.",
+      title: ["La Data et l’IA", "dans les opérations."],
+      body: "Découvrez une réalisation client en Reporting Operations et des exemples qui illustrent l’intégration des données, l’automatisation et les usages des agents IA.",
       mediaAlt: "Plusieurs mains examinent des graphiques imprimés.",
-      clientEyebrow: "Réalisation client",
       featuredCase: featuredCaseFr,
       labels: {
         before: "Avant",
@@ -196,35 +157,34 @@ const content = {
       publicationTitle: "Des preuves documentées, publiées avec accord.",
       publicationBody:
         "Nous ne publions que les métriques validées et anonymisées. Les données sensibles restent confidentielles.",
-      bannerTitle: "Quelle opération ralentit votre équipe ?",
-      bannerCta: "Décrire une opération",
+      bannerTitle: "Quel sujet souhaitez-vous traiter dans vos opérations ?",
+      bannerCta: "Décrire votre projet",
     },
     cases: useCasesFr,
     methodPage: {
       eyebrow: "Approche",
-      title: ["Une première boucle qui fonctionne", "dans votre environnement."],
-      body: "Nous partons du travail réel, construisons dans vos outils et accompagnons le système jusqu’à ce que son résultat soit observable.",
+      title: ["Du diagnostic", "à l’industrialisation."],
+      body: "Nous partons de vos objectifs et du travail des équipes, éprouvons la solution dans votre environnement et accompagnons sa mise en production.",
       methodEyebrow: "Notre méthode",
       methodTitle: "Diagnostic → Pilote → Industrialisation",
       aside:
-        "Trois temps — Embed, Build, Run — pour passer d’une rupture observée à un système que vos équipes peuvent suivre et reprendre.",
-      mediaLabel: ["Embed", "Build", "Run"],
+        "Les résultats du diagnostic et du pilote guident les décisions d’investissement et de déploiement.",
       mediaAlt: "Végétation luxuriante devant une façade vitrée.",
       steps: engagementsFr.map((step) => ({ id: step.index, ...step })),
       scopeEyebrow: "Ce que nous construisons avec vous",
-      scopeTitle: "Un périmètre qui évolue avec la preuve.",
+      scopeTitle: "La valeur, les risques et les usages guident chaque étape.",
       scopeBody:
-        "Le résultat reste le même : une opération comprise, une boucle construite et un chemin clair pour la faire durer.",
+        "Nous suivons les résultats, réévaluons les risques et associons les utilisateurs dès le cadrage. Leurs retours éclairent les choix de conception, le déploiement et le suivi de l’adoption.",
       governanceEyebrow: "Gouvernance",
       governanceTitle: "L’autonomie se définit avant de se déployer.",
       governanceBody:
-        "Données, permissions, validations, traces et reprise sont traitées comme des choix de produit, pas comme des détails techniques.",
+        "Nous définissons le niveau d’autonomie en fonction du besoin métier, des risques et de la capacité des équipes à superviser le système.",
       governancePrinciples: governancePrinciplesFr,
     },
     about: {
       eyebrow: "Le collectif",
-      title: ["Un responsable identifié,", "un collectif mobilisé."],
-      body: "Chaque mission garde un interlocuteur clair. Les expertises nécessaires sont mobilisées au moment où l’opération les exige.",
+      title: ["Conseil et ingénierie", "pour la Data et l’IA."],
+      body: "Caraaios est un cabinet de conseil et d’ingénierie en transformation Data & IA. Un responsable de mission est votre interlocuteur et mobilise les compétences adaptées à votre projet.",
       mediaLabel: crewFr.responsibilities,
       mediaAlt: "Deux personnes cartographient une opération sur des documents imprimés.",
       modelEyebrow: "Le modèle",
@@ -247,6 +207,8 @@ const content = {
         },
       ],
       team: crewFr.team,
+      engineering:
+        "L’expérience de notre direction en ingénierie financière, finance quantitative, gestion des risques et transformation des chaînes de production de l’information nourrit notre pratique. Elle se traduit par des exigences précises en matière de qualité des données en entrée, de modélisation, de contrôles de cohérence, de validation des résultats et de performance.",
       credential: {
         eyebrow: "Certification technique",
         title: `${certificationFr.title} — ${certificationFr.level}`,
@@ -277,7 +239,7 @@ const content = {
             body: "Comprendre le travail réel, définir un périmètre clair et convenir d’une mesure de départ avant de choisir les outils.",
           },
           {
-            title: "Encadrer chaque automatisation",
+            title: "Évaluer et gouverner les systèmes",
             body: "Limiter les données et les accès, prévoir les validations humaines et tester les situations normales comme les échecs.",
           },
           {
@@ -294,16 +256,16 @@ const content = {
     contactPage: {
       introEyebrow: "Premier échange",
       introAlt: "Une route sinueuse traverse une forêt, vue du ciel.",
-      introTitle: "Décrivez une opération qui ralentit votre équipe.",
+      introTitle: "Parlons de votre projet Data & IA.",
       introBody:
-        "Nous regarderons ce qui se passe réellement : les étapes, les outils, les personnes, les décisions, les exceptions et les conséquences. Si le sujet s’y prête, nous définirons un premier périmètre et une preuve de résultat.",
+        "Indiquez-nous vos objectifs, les données ou outils concernés et les équipes impliquées. Nous examinerons les enjeux et les conditions d’un premier périmètre de travail.",
       sectionEyebrow: "Avant de parler de solution",
-      sectionTitle: "Partons du travail réel.",
+      sectionTitle: "Ce qui nous aide à comprendre votre contexte.",
       bullets: [
-        "Ce qui déclenche l’opération et ce qui la bloque",
-        "Les outils, données, personnes et décisions qui y participent",
-        "Les exceptions et le moment où le contrôle humain est nécessaire",
-        "Le résultat que vous voulez rendre observable",
+        "L’objectif métier et le résultat que vous souhaitez mesurer",
+        "Les données, outils et processus concernés",
+        "Les équipes impliquées et leurs pratiques actuelles",
+        "Les contraintes, risques ou échéances à prendre en compte",
       ],
     },
     journalPage: {
@@ -366,23 +328,21 @@ const content = {
       companyPlaceholder: "Votre organisation",
       role: "Fonction",
       rolePlaceholder: "Votre rôle",
-      process: "Quelle opération ralentit votre équipe aujourd’hui ?",
-      processPlaceholder:
-        "Décrivez le déclencheur, les étapes, les outils, les exceptions et le résultat à obtenir.",
+      process: "Quel projet ou besoin souhaitez-vous nous présenter ?",
+      processPlaceholder: "Décrivez le contexte, les équipes concernées et la situation actuelle.",
       tools: "Quels outils ou données sont concernés ?",
       toolsPlaceholder: "Excel, Google Workspace, CRM, ERP, base métier…",
-      impact: "Quelles conséquences cette situation a-t-elle aujourd’hui ?",
-      impactPlaceholder: "Retard, erreur, travail manuel, manque de visibilité…",
+      impact: "Quel résultat souhaitez-vous obtenir ?",
+      impactPlaceholder: "Données plus fiables, meilleur suivi, adoption par les équipes…",
       honeypot: "Ne pas remplir ce champ",
       consent:
         "J’accepte que ces informations soient utilisées uniquement pour examiner ma demande et préparer un échange.",
       privacy:
         "N’envoyez aucune donnée client, pièce comptable, information personnelle sensible, identifiant ou secret d’affaires dans ce formulaire.",
       submitting: "Envoi en cours",
-      submit: "Décrire cette opération",
+      submit: "Envoyer la demande",
       reference: "Référence",
-      success:
-        "Votre demande a bien été reçue. Nous revenons vers vous après lecture du processus.",
+      success: "Votre demande a bien été reçue. Nous reviendrons vers vous après l’avoir examinée.",
       serverErrors: {
         rejected: "La demande n’a pas pu être vérifiée. Rechargez la page puis réessayez.",
         not_configured:
@@ -407,12 +367,12 @@ const content = {
       mobileNavigation: "Mobile navigation",
       footerNavigation: "Footer navigation",
       menu: "Menu",
-      contactCta: "Discuss your operation",
+      contactCta: "Discuss your project",
       journal: "Journal",
       contact: "Contact",
       legal: "Legal notice",
       privacy: "Privacy",
-      brandCategory: "Intelligent operational systems",
+      brandCategory: "Data & AI transformation consulting and engineering",
       legalLine: "is a working brand operated by",
       rightsReserved: "All rights reserved.",
       languageLabel: "Choose language",
@@ -426,27 +386,17 @@ const content = {
       { label: "Journal", to: "/journal" },
     ],
     hero: {
-      eyebrow: heroSource.eyebrow,
-      title: "Accelerate your operations with systems built for AI",
-      body: heroSource.body,
-      primaryCta: "Discuss your operation",
-      secondaryCta: "Explore an example",
-      keywords: [
-        "Structured context",
-        "Connected execution",
-        "Targeted intelligence",
-        "Explicit human control",
-      ],
-      mediaTopLabel: ["Context", "Execution", "Intelligence"],
-      mediaBottomLabel: ["Embed", "Build", "Run"],
+      title: brand.tagline,
+      intro: "We help businesses transform through data and artificial intelligence.",
+      body: "From structuring your data assets to deploying intelligent systems and helping teams adopt them, we combine consulting and engineering to change what your operations can do.",
+      primaryCta: "Discuss your project",
+      secondaryCta: "Explore our work",
       mediaAlt: "Office towers seen from below.",
-      mediaCta: "Explore an example",
     },
     home: {
       expertise: {
-        eyebrow: "Our expertise",
-        title: "We design intelligent operational systems.",
-        body: "One system connects the memory of the operation, the execution of the work and the steps that require interpretation.",
+        title: "Three areas of expertise. One ambition for transformation.",
+        body: "We bring in the expertise that fits your needs, maturity and expected outcomes.",
       },
       work: {
         eyebrow: "Our expertise, in practice",
@@ -457,14 +407,8 @@ const content = {
         illustrative: "Illustrative examples",
       },
       human: {
-        label: [
-          "Understand what is happening",
-          "Trigger the right action",
-          "Know when to hand over",
-        ],
-        eyebrow: "Our thesis",
-        title: "AI is only as useful as the operation it can act on.",
-        body: "High-performing AI creates no value when context is incomplete, the workflow cannot execute or nobody knows what the system is allowed to do. We therefore start with the operation.",
+        title: "AI earns its place in practice.",
+        body: "We start with how teams work, the data they have and the outcome they need. We use business rules where they suffice and evaluate AI against real scenarios where it can add value.",
         alt: "A person reviewing documents at a desk.",
         cta: "See our approach",
       },
@@ -515,19 +459,19 @@ const content = {
         next: "Next question",
         items: [
           {
-            question: "Do you sell artificial intelligence?",
+            question: "When is AI the right choice?",
             answer:
-              "No. We design intelligent operational systems. AI is used only when a step requires interpretation, research, synthesis or a choice between authorized actions.",
+              "We weigh the expected benefit against cost, reliability and operational risk. Depending on the task, we may recommend business rules, automation, AI or a combination.",
           },
           {
             question: "Do we need to replace our existing tools?",
             answer:
-              "Usually not. We start by structuring context and connecting the systems already in use. Replacement is proposed only when a tool genuinely prevents the operation from moving forward.",
+              "We start with the systems you use. We connect the relevant data and propose changes where they improve quality, access or reliability.",
           },
           {
-            question: "How do CRM, automation and agentic systems work together?",
+            question: "Where should we start?",
             answer:
-              "CRM provides memory and context. Automation executes deterministic handoffs. The agentic layer handles steps that require interpretation or reasoning. They are three layers of one system, not three separate offers.",
+              "It depends on your priority: making data reliable, deploying an AI system or helping teams adopt it. The three areas can be used independently or together.",
           },
           {
             question: "Can the system act on its own?",
@@ -537,17 +481,17 @@ const content = {
           {
             question: "How do you measure value?",
             answer:
-              "We define an operational baseline: lead time, errors, production time, follow-up rate, usable records or an observable business outcome.",
+              "We agree on an operational or financial baseline at the outset. During the pilot, we compare results against it and check how teams use the solution.",
           },
           {
             question: "Do you work with internal IT teams?",
             answer:
-              "Yes. We build a path that IT can challenge, integrate and take over. A pilot should not become another black box or isolated technical debt.",
+              "Yes. We involve IT and business teams early to agree on architecture, access, controls and who will own the solution.",
           },
           {
             question: "What happens after production deployment?",
             answer:
-              "We observe the system, correct breaks and document how it works. We then prepare industrialization, handover to your teams or scaling.",
+              "We monitor reliability, cost and adoption, address incidents and document how the solution works. We help your teams take ownership and improve it.",
           },
         ],
       },
@@ -559,88 +503,33 @@ const content = {
         items: [
           {
             index: "01",
-            phase: "Diagnose",
-            stage: "Embed",
-            title: "Understand the work as it really exists",
-            body: "We map the trigger, data, tools, manipulations, decisions and exceptions.",
-            deliverable: "One priority break, a clear scope and a baseline measure",
+            title: "Diagnostic",
+            body: "We review your goals, data and current practices to identify opportunities and risks.",
+            deliverable: "A priority scope and a baseline",
             image: deliveryImages[0],
           },
           {
             index: "02",
-            phase: "Pilot",
-            stage: "Build",
-            title: "Build the first complete working loop",
-            body: "We deliver the smallest complete loop within the tools, rules and constraints of your environment.",
-            deliverable: "A tested loop with explicit rules, controls and responsibilities",
+            title: "Pilot",
+            body: "We validate the data we need and evaluate an initial solution with its users.",
+            deliverable: "A solution tested against agreed criteria",
             image: deliveryImages[1],
           },
           {
             index: "03",
-            phase: "Industrialize",
-            stage: "Run",
-            title: "Make what works last",
-            body: "We strengthen permissions, tests, traces, monitoring and recovery to prepare handover or scaling.",
-            deliverable: "A measured, monitored and transferable system",
+            title: "Industrialization",
+            body: "We integrate the solution into production, set up monitoring and help teams take it on.",
+            deliverable: "A monitored system your teams can run",
             image: deliveryImages[2],
           },
         ],
       },
       cta: {
-        eyebrow: "A workflow to unblock?",
-        title: ["Let’s talk about an operation that still", "depends on too many manual handoffs."],
-        body: "Describe the context, the tools, the exceptions and the expected outcome. We will identify the first useful loop to build.",
-        action: "Describe the operational problem",
-        microcopy: "The conversation starts with the operation, not with AI.",
+        title: ["What do you want to achieve", "with data or AI?"],
+        body: "Tell us about your context and the outcome you want. Together, we will identify where to start and what it will take.",
+        action: "Describe your project",
       },
     },
-    expertise: [
-      {
-        id: "context",
-        icon: layerIcons[0],
-        index: "01",
-        stage: "Context",
-        capability: "CRM",
-        title: "CRM gives the operation context.",
-        body: "We structure people, data, history, statuses, responsibilities and rules so the system can understand the situation.",
-        outputs: [
-          "Information architecture",
-          "Customer and business data",
-          "History and statuses",
-          "Source of truth",
-        ],
-      },
-      {
-        id: "execution",
-        icon: layerIcons[1],
-        index: "02",
-        stage: "Execution",
-        capability: "Automation",
-        title: "Automation gives the operation execution.",
-        body: "We connect tools and move work through workflows, integrations, triggers, rules and explicit controls.",
-        outputs: [
-          "Workflows and integrations",
-          "Synchronizations",
-          "Business rules and controls",
-          "Documents and updates",
-        ],
-      },
-      {
-        id: "intelligence",
-        icon: layerIcons[2],
-        index: "03",
-        stage: "Intelligence",
-        capability: "Agentic Systems",
-        title: "Agentic systems add intelligence and autonomy.",
-        body: "When rules are no longer enough, the system can interpret, search, summarize, prepare a decision or choose from authorized actions.",
-        outputs: [
-          "Interpretation and research",
-          "Qualification and synthesis",
-          "Authorized actions",
-          "Escalation to a human",
-        ],
-      },
-    ],
     examples: [
       {
         id: "request",
@@ -712,28 +601,11 @@ const content = {
         image: exampleImages.decision,
       },
     ],
-    workPage: {
-      eyebrow: "Our expertise",
-      title: "We design intelligent operational systems",
-      body: "One system connects the memory of the operation, the execution of the work and the steps that require interpretation.",
-      mediaLabel: ["Context", "Execution", "Intelligence"],
-      mediaAlt: "A shared workspace with desks and documents ready.",
-      problem: {
-        eyebrow: "The problem",
-        title: "Companies have accumulated tools. The work between them remains fragmented.",
-        body: "Information scatters, teams compensate for the breaks and decisions do not always trigger the right action.",
-      },
-      layersTitle: "Three layers of one system.",
-      layersIntro:
-        "CRM provides memory and context. Automation executes deterministic handoffs. The agentic layer handles the steps that require interpretation or reasoning.",
-      outputsLabel: "What we deliver",
-    },
     casesPage: {
       eyebrow: "Work",
-      title: ["See the systems,", "not just the technologies."],
-      body: "Each project shows the initial operation, the system built, human control and the observed outcome.",
+      title: ["Data and AI", "in business operations."],
+      body: "Explore a Reporting Operations project delivered for a client and examples of data integration, automation and AI agents at work.",
       mediaAlt: "Several hands reviewing printed charts.",
-      clientEyebrow: "Client work",
       featuredCase: {
         statuses: ["Deployed for a client", "Results under internal review"],
         title: "Partner reporting updated without losing its history.",
@@ -776,8 +648,8 @@ const content = {
       publicationTitle: "Documented evidence, published with consent.",
       publicationBody:
         "We only publish validated, anonymized metrics. Sensitive data remains confidential.",
-      bannerTitle: "Which operation is slowing your team down?",
-      bannerCta: "Describe an operation",
+      bannerTitle: "What would you like to improve in your operations?",
+      bannerCta: "Describe your project",
     },
     cases: [
       {
@@ -860,60 +732,58 @@ const content = {
     ],
     methodPage: {
       eyebrow: "Approach",
-      title: ["A first working loop", "in your environment."],
-      body: "We start from the real work, build within your tools and support the system until its outcome becomes observable.",
+      title: ["From diagnosis", "to industrialization."],
+      body: "We start with your goals and how your teams work, test the solution in your environment and support its rollout to production.",
       methodEyebrow: "Our method",
-      methodTitle: "Diagnose → Pilot → Industrialize",
-      aside:
-        "Three stages — Embed, Build, Run — to move from an observed break to a system your teams can monitor and take over.",
-      mediaLabel: ["Embed", "Build", "Run"],
+      methodTitle: "Diagnostic → Pilot → Industrialization",
+      aside: "Findings from the diagnostic and pilot inform investment and deployment decisions.",
       mediaAlt: "Lush plants in front of a glass facade.",
       steps: [
         {
           id: "01",
           index: "01",
-          title: "Diagnose",
-          body: "We identify the break, workflow, scope and baseline measure.",
+          title: "Diagnostic",
+          body: "We examine business goals, processes, available data, technology maturity and how teams work. We identify opportunities, constraints and risks before defining the scope.",
           outputs: [
-            "An understood operation",
-            "Priority breaks and exceptions",
-            "An initial working scope",
-            "A target outcome to prove",
+            "Process and data map",
+            "Priority opportunities and risks",
+            "Scope of work",
+            "Baseline and success criteria",
           ],
         },
         {
           id: "02",
           index: "02",
           title: "Pilot",
-          body: "We build the smallest complete loop in your real environment.",
+          body: "We experiment within a defined scope. We make the required data reliable, build with users and evaluate results against the criteria agreed during the diagnostic.",
           outputs: [
-            "A loop connected to your tools",
-            "Explicit rules and responsibilities",
-            "Controls and human validation",
-            "Evidence that it works",
+            "Solution connected to your tools",
+            "Data quality checks",
+            "Evaluation scenarios and user feedback",
+            "Measured results and a deployment decision",
           ],
         },
         {
           id: "03",
           index: "03",
-          title: "Industrialize",
-          body: "We strengthen the system so it can be owned, monitored and extended over time.",
+          title: "Industrialization",
+          body: "We integrate the solution into production and set up governance, monitoring and maintenance. We support adoption, skills transfer and continuous improvement with your teams.",
           outputs: [
             "Permissions, security and traceability",
-            "Tests, traces and supervision",
-            "Documentation and clear accountability",
-            "An industrialization path",
+            "Monitoring, alerts and recovery",
+            "Documentation and skills transfer",
+            "Value and adoption tracking",
           ],
         },
       ],
       scopeEyebrow: "What we build with you",
-      scopeTitle: "A scope that evolves with the evidence.",
+      scopeTitle: "Value, risk and use guide every stage.",
       scopeBody:
-        "The goal stays the same: understand the operation, build the loop and create a clear path for long-term ownership.",
+        "We track results, reassess risks and involve users from the start. Their feedback informs design decisions, deployment and how we measure adoption.",
       governanceEyebrow: "Governance",
       governanceTitle: "Autonomy is defined before it is deployed.",
       governanceBody:
-        "Data, permissions, approvals, traces and recovery are treated as product decisions, not technical details.",
+        "We set the level of autonomy based on the business need, the risks and the team's ability to supervise the system.",
       governancePrinciples: [
         {
           title: "Explicit human control",
@@ -933,7 +803,7 @@ const content = {
         },
         {
           title: "Evaluation",
-          body: "Rules and models are tested on representative situations, including failures.",
+          body: "We evaluate rules and models on representative situations from the pilot onward, including failures, then check for regressions and monitor results in production.",
         },
         {
           title: "Recovery",
@@ -943,8 +813,8 @@ const content = {
     },
     about: {
       eyebrow: "The collective",
-      title: ["One accountable lead,", "a collective mobilized."],
-      body: "Every engagement has one clear point of contact. The right expertise is brought in when the operation requires it.",
+      title: ["Consulting and engineering", "for data and AI."],
+      body: "Caraaios is a consulting and engineering firm specializing in data and AI transformation. Your engagement lead is your point of contact and brings in the expertise your project needs.",
       mediaLabel: [
         "Operational diagnosis",
         "System architecture",
@@ -971,7 +841,9 @@ const content = {
           body: "We mobilize the skills required by the workflow, without imposing a standardized team.",
         },
       ],
-      team: "Around that accountability, we mobilize the expertise required — operations, CRM, data, integration, automation, agentic systems, security and change management — when the workflow needs it.",
+      team: "The engagement lead brings together expertise in consulting, data and AI engineering, security and change management according to the project’s needs.",
+      engineering:
+        "Our leadership’s experience in financial engineering, quantitative finance, risk management and transforming how information is produced informs our work. It shapes our standards for input data quality, modelling, consistency checks, validation and performance.",
       credential: {
         eyebrow: "Technical certification",
         title: `${certificationFr.title} — ${certificationFr.level}`,
@@ -1002,7 +874,7 @@ const content = {
             body: "Understand the real work, define a clear scope and agree on a baseline before choosing tools.",
           },
           {
-            title: "Govern every automation",
+            title: "Evaluate and govern systems",
             body: "Limit data and access, define human approvals, and test both normal cases and failures.",
           },
           {
@@ -1019,16 +891,16 @@ const content = {
     contactPage: {
       introEyebrow: "First conversation",
       introAlt: "A winding road through a forest, seen from above.",
-      introTitle: "Describe an operation that slows your team down.",
+      introTitle: "Let’s discuss your data and AI project.",
       introBody:
-        "We will examine what really happens: the steps, tools, people, decisions, exceptions and consequences. If the topic is a fit, we will define an initial scope and a measurable outcome.",
+        "Tell us your goals, the data or tools involved and the teams affected. We will look at what is at stake and what an initial project could cover.",
       sectionEyebrow: "Before discussing a solution",
-      sectionTitle: "Start with the real work.",
+      sectionTitle: "What helps us understand your context.",
       bullets: [
-        "What triggers the operation and what blocks it",
-        "The tools, data, people and decisions involved",
-        "The exceptions and where human control is required",
-        "The outcome you want to make observable",
+        "The business goal and the outcome you want to measure",
+        "The data, tools and processes involved",
+        "The teams involved and how they work today",
+        "Any constraints, risks or deadlines to consider",
       ],
     },
     journalPage: {
@@ -1090,22 +962,21 @@ const content = {
       companyPlaceholder: "Your organisation",
       role: "Role",
       rolePlaceholder: "Your role",
-      process: "Which operation slows your team down today?",
-      processPlaceholder:
-        "Describe the trigger, the steps, the tools, the exceptions and the outcome you want.",
+      process: "What project or need would you like to discuss?",
+      processPlaceholder: "Describe the context, the teams involved and how things work today.",
       tools: "Which tools or data are involved?",
       toolsPlaceholder: "Excel, Google Workspace, CRM, ERP, business database…",
-      impact: "What consequences does this situation have today?",
-      impactPlaceholder: "Delay, error, manual work, lack of visibility…",
+      impact: "What outcome would you like to achieve?",
+      impactPlaceholder: "More reliable data, better oversight, adoption by teams…",
       honeypot: "Do not fill in this field",
       consent:
         "I agree that this information will be used only to review my request and prepare a conversation.",
       privacy:
         "Do not send any client data, accounting documents, sensitive personal information, credentials or trade secrets in this form.",
       submitting: "Sending",
-      submit: "Describe this operation",
+      submit: "Send your request",
       reference: "Reference",
-      success: "Your request has been received. We will get back to you after reading the process.",
+      success: "We received your request. We will get back to you after reviewing it.",
       serverErrors: {
         rejected: "The request could not be verified. Reload the page and try again.",
         not_configured:

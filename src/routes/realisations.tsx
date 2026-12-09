@@ -51,7 +51,7 @@ function CasesPage() {
       />
 
       {/* Client work */}
-      <section className="band">
+      <section id="reporting-operations" className="band scroll-mt-24">
         <article className="surface-card grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_1.2fr] lg:gap-12 lg:p-10">
           <div>
             <ul className="flex flex-wrap gap-2">

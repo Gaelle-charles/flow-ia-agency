@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { BarChart3, Database, Zap } from "lucide-react";
 
 import { HeroCover, PageShell } from "@/components/site/PageShell";
-import { useLocalizedContent } from "@/content/localized-content";
+import { expertiseByLocale, expertisePageByLocale } from "@/content/expertise";
+import { useI18n } from "@/lib/i18n-context";
 import { getInitialLocale } from "@/lib/locale";
 import { pageHead } from "@/lib/seo";
 
@@ -15,7 +16,9 @@ export const Route = createFileRoute("/work")({
 });
 
 function WorkPage() {
-  const { expertise, workPage } = useLocalizedContent();
+  const { locale } = useI18n();
+  const expertise = expertiseByLocale[locale];
+  const workPage = expertisePageByLocale[locale];
 
   return (
     <PageShell>
@@ -25,42 +28,64 @@ function WorkPage() {
         image={{ src: "/images/editorial/office-desk.webp", alt: workPage.mediaAlt }}
       />
 
-      <section className="band">
-        <div className="surface-card p-6 sm:p-8">
-          <h2 className="display-3 max-w-[32ch] text-foreground">{workPage.problem.title}</h2>
-          <p className="mt-4 max-w-[60ch] text-[0.875rem] leading-6 text-muted-foreground">
-            {workPage.problem.body}
-          </p>
-        </div>
-      </section>
-
       <section className="band pt-12 sm:pt-16">
-        <h2 className="display-3 text-foreground">{workPage.layersTitle}</h2>
+        <h2 className="display-3 text-foreground">{workPage.expertiseTitle}</h2>
         <p className="mt-3 max-w-[64ch] text-[0.875rem] leading-6 text-muted-foreground">
-          {workPage.layersIntro}
+          {workPage.expertiseIntro}
         </p>
-        <ol className="mt-6 grid gap-3 sm:grid-cols-3">
+        <ul className="mt-6 grid gap-4">
           {expertise.map((item) => {
             const Icon = expertiseIcons[item.icon];
             return (
-              <li key={item.id} className="surface-card flex flex-col p-6">
-                <Icon aria-hidden="true" className="h-5 w-5 text-accent" />
-                <h3 className="mt-6 font-display text-base font-bold leading-snug tracking-[-0.02em] text-foreground">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-[0.8125rem] leading-6 text-muted-foreground">{item.body}</p>
-                <p className="field-label mt-6 border-t border-border pt-4">
-                  {workPage.outputsLabel}
-                </p>
-                <ul className="mt-2 space-y-1 text-[0.8125rem] leading-6 text-foreground">
-                  {item.outputs.map((output) => (
-                    <li key={output}>{output}</li>
+              <li
+                key={item.id}
+                id={item.id}
+                className="surface-card grid scroll-mt-24 gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_1.5fr] lg:gap-10"
+              >
+                <div>
+                  <Icon aria-hidden="true" className="h-5 w-5 text-accent" />
+                  <h3 className="display-3 mt-4 text-foreground">{item.title}</h3>
+                  <p className="mt-3 font-semibold leading-6 text-foreground">{item.statement}</p>
+                  <p className="mt-3 max-w-[54ch] text-[0.875rem] leading-6 text-muted-foreground">
+                    {item.description}
+                  </p>
+                  <p className="mt-4 max-w-[54ch] border-t border-border pt-4 text-[0.875rem] font-semibold leading-6 text-foreground">
+                    {item.principle}
+                  </p>
+                </div>
+                <dl className="rule-list border-t border-border lg:border-t-0">
+                  {item.capabilities.map((capability) => (
+                    <div key={capability.name} className="py-3 lg:first:pt-0">
+                      <dt className="font-display text-sm font-bold text-foreground">
+                        {capability.name}
+                      </dt>
+                      <dd className="mt-1 max-w-[68ch] text-[0.8125rem] leading-6 text-muted-foreground">
+                        {capability.description}
+                      </dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
               </li>
             );
           })}
-        </ol>
+        </ul>
+      </section>
+
+      <section className="band pt-12 sm:pt-16">
+        <div className="surface-card p-6 sm:p-8">
+          <h2 className="display-3 max-w-[32ch] text-foreground">{workPage.reporting.title}</h2>
+          <p className="mt-4 max-w-[60ch] text-[0.875rem] leading-6 text-muted-foreground">
+            {workPage.reporting.body}
+          </p>
+          <Link
+            to="/realisations"
+            hash="reporting-operations"
+            className="cta-ghost mt-4 text-foreground"
+          >
+            {workPage.reporting.link}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </section>
     </PageShell>
   );

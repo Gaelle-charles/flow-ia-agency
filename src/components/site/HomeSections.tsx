@@ -3,7 +3,9 @@ import { BarChart3, Database, Zap } from "lucide-react";
 import { useRef } from "react";
 
 import { HeroCover } from "@/components/site/PageShell";
+import { expertiseByLocale } from "@/content/expertise";
 import { useLocalizedContent } from "@/content/localized-content";
+import { useI18n } from "@/lib/i18n-context";
 
 const expertiseIcons = { zap: Zap, database: Database, chart: BarChart3 } as const;
 
@@ -13,9 +15,12 @@ export function HomeHero() {
   return (
     <HeroCover
       title={[hero.title]}
-      body={hero.body}
+      body={hero.intro}
       image={{ src: "/images/editorial/towers.webp", alt: hero.mediaAlt }}
     >
+      <p className="relative z-10 mt-3 max-w-[52ch] text-[0.9375rem] leading-7 text-foreground/85 sm:text-base">
+        {hero.body}
+      </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
         <Link to="/contact" className="cta-pill">
           {hero.primaryCta}
@@ -51,7 +56,8 @@ export function HomeHero() {
 }
 
 export function ExpertisePanel() {
-  const { expertise, home } = useLocalizedContent();
+  const { locale } = useI18n();
+  const { home } = useLocalizedContent();
 
   return (
     <section className="band pt-12 sm:pt-16">
@@ -64,7 +70,7 @@ export function ExpertisePanel() {
         </div>
 
         <ul className="grid gap-3 sm:grid-cols-3">
-          {expertise.map((item) => {
+          {expertiseByLocale[locale].map((item) => {
             const Icon = expertiseIcons[item.icon];
             return (
               <li
@@ -80,7 +86,8 @@ export function ExpertisePanel() {
                 </p>
                 <Link
                   to="/work"
-                  aria-label={item.title}
+                  hash={item.id}
+                  aria-label={item.linkLabel}
                   className="arrow-circle mt-auto border-white/40 pt-0 text-foreground"
                 >
                   <span aria-hidden="true">→</span>
@@ -378,7 +385,6 @@ export function ClosingCta() {
             {home.cta.action}
             <span aria-hidden="true">→</span>
           </Link>
-          <p className="text-[0.75rem] text-muted-foreground">{home.cta.microcopy}</p>
         </div>
       </div>
     </section>

@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { I18nProvider } from "../lib/i18n";
 import { getInitialLocale } from "../lib/locale";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { pageSeo } from "../lib/seo";
 
 function NotFoundComponent() {
   const locale = Route.useLoaderData()?.locale ?? "fr";
@@ -104,7 +105,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   loader: async () => ({ locale: await getInitialLocale() }),
   head: ({ loaderData }) => {
-    const { common, hero } = getLocalizedContent(loaderData?.locale ?? "fr");
+    const locale = loaderData?.locale ?? "fr";
+    const { common } = getLocalizedContent(locale);
+    const { description } = pageSeo("/", locale);
     return {
       meta: [
         { charSet: "utf-8" },
@@ -112,13 +115,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { title: `${brand.name} | ${common.brandCategory}` },
         {
           name: "description",
-          content: hero.body,
+          content: description,
         },
         { name: "robots", content: "index, follow" },
         { property: "og:title", content: `${brand.name} | ${common.brandCategory}` },
         {
           property: "og:description",
-          content: hero.body,
+          content: description,
         },
         { property: "og:type", content: "website" },
         {
@@ -129,7 +132,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:image:height", content: "765" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: `${brand.name} | ${common.brandCategory}` },
-        { name: "twitter:description", content: hero.body },
+        { name: "twitter:description", content: description },
         {
           name: "twitter:image",
           content: `${brand.siteUrl}/images/brand/social-banner.png`,

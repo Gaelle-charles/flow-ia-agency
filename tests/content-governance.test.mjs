@@ -4,6 +4,8 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { expertiseByLocale } from "../src/content/expertise.ts";
+
 const testsDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(testsDirectory, "..");
 
@@ -58,15 +60,30 @@ test("le nom commercial reste piloté par la configuration", async () => {
   );
 });
 
-test("le positionnement Intelligent Operations est la colonne vertébrale", async () => {
+test("la transformation Data & IA s’appuie sur les mêmes expertises en français et en anglais", async () => {
   const brand = await readBrand();
   const content = await readLocalizedContent();
 
-  assert.equal(brand.category, "Systèmes opérationnels intelligents");
-  assert.equal(brand.territory, "Intelligent Operations");
-  assert.equal(brand.promise, "From disconnected tools to intelligent operations.");
-  assert.match(content, /brandCategory: "Systèmes opérationnels intelligents"/u);
-  assert.match(content, /brandCategory: "Intelligent operational systems"/u);
+  assert.equal(brand.category, "Conseil et ingénierie en transformation Data & IA");
+  assert.equal(brand.territory, "Data & AI Transformation");
+  assert.match(content, /brandCategory: brand.category/u);
+  assert.match(content, /brandCategory: "Data & AI transformation consulting and engineering"/u);
+
+  const expected = [
+    ["data-strategy-foundations", "Data Strategy & Foundations"],
+    ["agentic-ai", "Agentic AI"],
+    ["ai-adoption-enablement", "AI Adoption & Enablement"],
+  ];
+  for (const list of Object.values(expertiseByLocale)) {
+    assert.deepEqual(
+      list.map(({ id, title }) => [id, title]),
+      expected,
+    );
+    const [data, agentic] = list;
+    assert.match(JSON.stringify(data.capabilities), /CRM/u);
+    assert.match(agentic.principle, /évaluation|evaluation/iu);
+    assert.doesNotMatch(JSON.stringify(agentic.capabilities), /\bCRM\b/u);
+  }
 });
 
 test("les anciennes promesses et le mailto ont quitté la surface publique", async () => {

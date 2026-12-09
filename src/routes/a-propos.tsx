@@ -41,6 +41,9 @@ function AboutPage() {
         <p className="mt-8 max-w-[70ch] border-t border-border pt-6 text-[0.875rem] leading-6 text-muted-foreground">
           {about.team}
         </p>
+        <p className="mt-4 max-w-[70ch] text-[0.875rem] leading-6 text-muted-foreground">
+          {about.engineering}
+        </p>
       </section>
 
       <section className="band pt-10 sm:pt-12" aria-labelledby="recognitions-title">

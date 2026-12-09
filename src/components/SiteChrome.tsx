@@ -143,6 +143,9 @@ export function LegalFooter() {
             height="67"
             className="h-auto w-60 mix-blend-screen contrast-[1.3]"
           />
+          <p className="mt-2 max-w-[30ch] text-[0.8125rem] leading-5 text-muted-foreground">
+            {common.brandCategory}
+          </p>
         </div>
 
         <nav

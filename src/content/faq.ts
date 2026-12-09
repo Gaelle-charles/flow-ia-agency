@@ -1,18 +1,18 @@
 export const faqItems = [
   {
-    question: "Vendez-vous de l’intelligence artificielle ?",
+    question: "Quand l’IA est-elle le bon choix ?",
     answer:
-      "Non. Nous concevons des systèmes opérationnels intelligents. L’IA n’intervient que lorsqu’une étape demande d’interpréter, rechercher, synthétiser ou choisir parmi plusieurs actions autorisées.",
+      "Nous comparons le bénéfice attendu au coût, à la fiabilité et aux risques opérationnels. Selon le besoin, nous pouvons recommander des règles métier, de l’automatisation, de l’IA ou une combinaison.",
   },
   {
     question: "Devons-nous remplacer nos outils actuels ?",
     answer:
-      "Généralement, non. Nous commençons par structurer le contexte et relier les systèmes déjà utilisés. Un remplacement n’est proposé que lorsqu’un outil empêche réellement l’opération d’avancer.",
+      "Nous partons des systèmes que vous utilisez. Nous relions les données utiles et proposons des changements lorsqu’ils améliorent leur qualité, leur accès ou leur fiabilité.",
   },
   {
-    question: "Comment articulez-vous CRM, automatisation et systèmes agentiques ?",
+    question: "Par où commencer ?",
     answer:
-      "Le CRM apporte la mémoire et le contexte. L’automatisation exécute les passages déterministes. La couche agentique intervient ensuite sur les étapes qui demandent interprétation ou raisonnement. Ce sont trois couches d’un même système, pas trois offres séparées.",
+      "Cela dépend de votre priorité : fiabiliser les données, déployer un système IA ou accompagner les équipes dans son usage. Nos trois expertises peuvent être mobilisées seules ou ensemble.",
   },
   {
     question: "Le système peut-il agir seul ?",
@@ -22,16 +22,16 @@ export const faqItems = [
   {
     question: "Comment mesurez-vous la valeur ?",
     answer:
-      "Nous définissons une mesure de départ liée à l’opération : délai, erreurs, temps de production, taux de suivi, dossiers exploitables ou résultat économique observable.",
+      "Nous convenons d’une référence opérationnelle ou économique dès le cadrage. Pendant le pilote, nous comparons les résultats à cette référence et vérifions comment les équipes utilisent la solution.",
   },
   {
     question: "Travaillez-vous avec la DSI ?",
     answer:
-      "Oui. Nous construisons une trajectoire que la DSI peut challenger, intégrer et reprendre. Le pilote ne doit pas devenir une nouvelle boîte noire ou une dette technique isolée.",
+      "Oui. Nous associons la DSI et les métiers dès le cadrage pour décider de l’architecture, des accès, des contrôles et de la reprise du système.",
   },
   {
     question: "Que se passe-t-il après la mise en production ?",
     answer:
-      "Nous observons le système, corrigeons les ruptures et documentons son fonctionnement. Nous préparons ensuite son industrialisation, sa reprise par vos équipes ou son passage à l’échelle.",
+      "Nous suivons la fiabilité, les coûts et l’adoption, traitons les incidents et documentons le fonctionnement. Nous accompagnons vos équipes dans la prise en main et l’amélioration de la solution.",
   },
 ] as const;

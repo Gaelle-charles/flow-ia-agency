@@ -7,112 +7,24 @@ export const navigation = [
   { label: "À propos", to: "/a-propos" },
 ] as const;
 
-export const hero = {
-  eyebrow: "Intelligent Operations",
-  title: "Accelerate your operations with systems built for AI.",
-  body: "We redesign and connect your workflows, CRM and business tools to create the foundation where automation and AI agents can operate reliably.",
-  principle: "AI is only as useful as the operation it can act on.",
-  primaryCta: "Parler de votre opération",
-  secondaryCta: "Voir un système construit",
-  microcopy: "Nous partons d’une opération réelle, pas d’une technologie à placer.",
-} as const;
-
-export const trustItems = [
-  "Contexte structuré",
-  "Exécution connectée",
-  "Intelligence ciblée",
-  "Contrôle humain explicite",
-] as const;
-
-export const problem = {
-  eyebrow: "Le problème",
-  title: "Les entreprises ont accumulé des outils. Le travail entre eux reste fragmenté.",
-  body: "L’information se disperse, les équipes compensent les ruptures et les décisions ne déclenchent pas toujours la bonne action.",
-} as const;
-
-export const thesis = {
-  eyebrow: "Notre thèse",
-  title: "AI is only as useful as the operation it can act on.",
-  body: "Une IA performante ne crée pas de valeur si le contexte est incomplet, si le workflow n’est pas exécutable ou si personne ne sait ce que le système est autorisé à faire. Nous commençons donc par l’opération.",
-  principles: [
-    "Comprendre ce qui se passe",
-    "Déclencher la bonne action",
-    "Savoir quand passer la main",
-  ],
-} as const;
-
-export const expertise = {
-  eyebrow: "Notre expertise",
-  title: "Nous concevons des systèmes opérationnels intelligents.",
-  body: "Un même système relie la mémoire de l’opération, l’exécution du travail et les étapes qui demandent de l’interprétation.",
-} as const;
-
-export const operatingLayers = [
-  {
-    index: "01",
-    stage: "Context",
-    capability: "CRM",
-    statement: "CRM donne du contexte à l’opération.",
-    body: "Nous structurons les personnes, les données, l’historique, les statuts, les responsabilités et les règles qui permettent au système de comprendre la situation.",
-    outputs: [
-      "Architecture de l’information",
-      "Données clients et métier",
-      "Historique et statuts",
-      "Source de vérité",
-    ],
-  },
-  {
-    index: "02",
-    stage: "Execution",
-    capability: "Automation",
-    statement: "L’automatisation donne de l’exécution à l’opération.",
-    body: "Nous connectons les outils et faisons circuler le travail avec des workflows, des intégrations, des déclencheurs, des règles et des contrôles explicites.",
-    outputs: [
-      "Workflows et intégrations",
-      "Synchronisations",
-      "Règles métier et contrôles",
-      "Documents et mises à jour",
-    ],
-  },
-  {
-    index: "03",
-    stage: "Intelligence",
-    capability: "Agentic Systems",
-    statement: "Les systèmes agentiques ajoutent intelligence et autonomie.",
-    body: "Lorsque les règles ne suffisent plus, le système peut interpréter, rechercher, synthétiser, préparer une décision ou choisir parmi des actions autorisées.",
-    outputs: [
-      "Interprétation et recherche",
-      "Qualification et synthèse",
-      "Actions autorisées",
-      "Escalade vers un humain",
-    ],
-  },
-] as const;
-
 export const deliverySteps = [
   {
     index: "01",
-    phase: "Diagnostic",
-    stage: "Embed",
-    title: "Comprendre le travail tel qu’il existe vraiment",
-    body: "Nous cartographions le déclencheur, les données, les outils, les manipulations, les décisions et les exceptions.",
-    deliverable: "Une rupture prioritaire, un périmètre clair et une mesure de départ",
+    title: "Diagnostic",
+    body: "Nous examinons vos objectifs, vos données et vos pratiques pour repérer les opportunités et les risques.",
+    deliverable: "Un périmètre prioritaire et une mesure de départ",
   },
   {
     index: "02",
-    phase: "Pilote",
-    stage: "Build",
-    title: "Construire la première boucle qui fonctionne",
-    body: "Nous réalisons la plus petite boucle complète dans les outils, les règles et les contraintes de votre environnement.",
-    deliverable: "Une boucle testée, avec ses règles, ses contrôles et ses responsabilités",
+    title: "Pilote",
+    body: "Nous fiabilisons les données utiles et évaluons une première solution avec ses utilisateurs.",
+    deliverable: "Une solution testée selon des critères convenus",
   },
   {
     index: "03",
-    phase: "Industrialisation",
-    stage: "Run",
-    title: "Faire durer ce qui fonctionne",
-    body: "Nous renforçons les droits, les tests, les traces, le suivi et la reprise pour préparer la transmission ou le passage à l’échelle.",
-    deliverable: "Un système mesuré, suivi et transmissible",
+    title: "Industrialisation",
+    body: "Nous intégrons la solution en production, organisons sa supervision et accompagnons sa prise en main.",
+    deliverable: "Un système suivi et des équipes en mesure de le reprendre",
   },
 ] as const;
 
@@ -120,34 +32,34 @@ export const engagements = [
   {
     index: "01",
     title: "Diagnostic",
-    body: "Nous identifions la rupture, le workflow à traiter, le périmètre et la mesure de départ.",
+    body: "Nous examinons les objectifs économiques, les processus, les données disponibles, la maturité technologique et les pratiques des équipes. Nous identifions les opportunités, les contraintes et les risques avant de définir le périmètre.",
     outputs: [
-      "Une opération comprise",
-      "Les ruptures et exceptions prioritaires",
-      "Un premier périmètre de travail",
-      "Une preuve de résultat à viser",
+      "Cartographie des processus et des données",
+      "Opportunités et risques prioritaires",
+      "Périmètre de travail",
+      "Mesure de départ et critères de réussite",
     ],
   },
   {
     index: "02",
     title: "Pilote",
-    body: "Nous construisons la plus petite boucle complète dans votre environnement réel.",
+    body: "Nous expérimentons sur un périmètre défini. Nous fiabilisons les données nécessaires, construisons avec les utilisateurs et évaluons les résultats selon les critères convenus au diagnostic.",
     outputs: [
-      "Une boucle reliée à vos outils",
-      "Des règles et responsabilités explicites",
-      "Des contrôles et une validation humaine",
-      "Une preuve de fonctionnement",
+      "Solution reliée à vos outils",
+      "Contrôles de qualité des données",
+      "Scénarios d’évaluation et retours utilisateurs",
+      "Résultats mesurés et décision de mise en production",
     ],
   },
   {
     index: "03",
     title: "Industrialisation",
-    body: "Nous renforçons le système pour qu’il soit repris, suivi et étendu dans la durée.",
+    body: "Nous intégrons la solution en production et organisons sa gouvernance, sa supervision et sa maintenance. Nous accompagnons l’adoption, le transfert de compétences et l’amélioration continue avec les équipes.",
     outputs: [
       "Droits, sécurité et traçabilité",
-      "Tests, traces et supervision",
-      "Documentation et responsabilité claire",
-      "Trajectoire d’industrialisation",
+      "Supervision, alertes et reprise",
+      "Documentation et transfert de compétences",
+      "Suivi de la valeur et de l’adoption",
     ],
   },
 ] as const;
@@ -190,7 +102,7 @@ export const governancePrinciples = [
   },
   {
     title: "Évaluation",
-    body: "Les règles et modèles sont testés sur des situations représentatives, y compris les échecs.",
+    body: "Nous évaluons règles et modèles dès le pilote sur des situations représentatives, y compris les échecs, puis vérifions les régressions et les résultats en production.",
   },
   {
     title: "Reprise",
@@ -209,13 +121,5 @@ export const crew = {
     "Construction et arbitrages",
     "Mise en production",
   ],
-  team: "Autour de cette responsabilité, nous mobilisons les expertises utiles - opérations, CRM, données, intégration, automatisation, agentique, sécurité et conduite du changement - au moment où le workflow les exige.",
-} as const;
-
-export const finalCta = {
-  eyebrow: "Un workflow à débloquer ?",
-  title: "Parlons d’une opération qui dépend encore trop de passages manuels.",
-  body: "Décrivez le contexte, les outils, les exceptions et le résultat attendu. Nous identifierons la première boucle utile à construire.",
-  cta: "Décrire le problème opérationnel",
-  microcopy: "La conversation commence par l’opération, pas par l’IA.",
+  team: "Le responsable de mission réunit les compétences de conseil, d’ingénierie des données et de l’IA, de sécurité et de conduite du changement selon les besoins du projet.",
 } as const;
